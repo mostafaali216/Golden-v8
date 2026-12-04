@@ -1,0 +1,17 @@
+ALTER TABLE wh_items ADD COLUMN part_code VARCHAR(80) NULL;
+ALTER TABLE wh_items ADD COLUMN brand VARCHAR(120) NULL;
+ALTER TABLE wh_items ADD COLUMN device_type VARCHAR(120) NULL;
+ALTER TABLE wh_items ADD COLUMN warehouse VARCHAR(120) NULL;
+CREATE TABLE IF NOT EXISTS wh_returns (
+  id BIGINT NOT NULL AUTO_INCREMENT PRIMARY KEY,
+  technician_id BIGINT NOT NULL,
+  kind VARCHAR(12) NOT NULL,
+  item_name VARCHAR(255) NOT NULL,
+  quantity BIGINT NOT NULL,
+  status VARCHAR(12) NOT NULL DEFAULT 'pending',
+  note VARCHAR(500) NULL,
+  handled_by BIGINT NULL,
+  handled_at DATETIME NULL,
+  created_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP
+);
+CREATE INDEX wh_returns_status ON wh_returns(status);

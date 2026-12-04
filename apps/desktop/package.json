@@ -1,0 +1,67 @@
+{
+  "name": "golden-desktop",
+  "version": "2.0.0",
+  "private": true,
+  "description": "Golden Maintenance Center - Windows desktop app",
+  "author": "Golden Maintenance Center",
+  "main": "main.js",
+  "scripts": {
+    "sync-web": "node ../scripts/sync-web.mjs desktop",
+    "start": "npm run sync-web && electron .",
+    "build:exe": "npm run sync-web && electron-builder --win --x64 --publish never"
+  },
+  "devDependencies": {
+    "electron": "^33.2.0",
+    "electron-builder": "^25.1.8"
+  },
+  "build": {
+    "appId": "com.golden.center.desktop",
+    "productName": "Golden Console",
+    "directories": {
+      "output": "dist"
+    },
+    "files": [
+      "main.js",
+      "preload.js",
+      "www/**/*",
+      "build/icon.png"
+    ],
+    "win": {
+      "icon": "build/icon.ico",
+      "target": [
+        {
+          "target": "nsis",
+          "arch": [
+            "x64"
+          ]
+        },
+        {
+          "target": "portable",
+          "arch": [
+            "x64"
+          ]
+        }
+      ]
+    },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "shortcutName": "Golden",
+      "artifactName": "Golden-Setup-${version}-${arch}.${ext}"
+    },
+    "artifactName": "Golden-${version}-${arch}.${ext}",
+    "portable": {
+      "artifactName": "Golden-Portable-${version}-${arch}.${ext}"
+    },
+    "publish": [
+      {
+        "provider": "generic",
+        "url": "https://updates.invalid/api/updates"
+      }
+    ]
+  },
+  "dependencies": {
+    "electron-updater": "^6.3.9"
+  }
+}

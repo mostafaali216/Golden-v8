@@ -1,0 +1,201 @@
+/* Golden Go — حزمة مكونات الصفحات الداخلية (gk-*) · هوية خاصة بالتطبيق لا تشبه الموقع */
+html.gg{--sp:cubic-bezier(.2,1.1,.3,1);--top:calc(var(--gg-bar) + var(--sat))}
+.gk-page{padding:6px 14px 12px;display:grid;gap:14px;align-content:start}
+.gk-muted,.gk-hint{color:var(--ink-3);font-size:13px;line-height:1.7;margin:0}
+.gk-h{margin:6px 4px 0;font:800 15px "Tajawal Go","Plex Arabic",sans-serif;color:var(--gold-ink);letter-spacing:.2px}
+.gk-stack{display:grid;gap:14px}
+/* حركة */
+@keyframes gkIn{from{opacity:0;transform:translateY(16px) scale(.98)}to{opacity:1;transform:none}}
+@keyframes gkShimmer{from{background-position:200% 0}to{background-position:-200% 0}}
+@keyframes gkFlip{from{opacity:0;transform:translateX(-26px) rotate(-1.5deg)}to{opacity:1;transform:none}}
+.gk-in{animation:gkIn .5s var(--sp) backwards;animation-delay:calc(var(--i,0)*45ms)}
+.gk-flip{animation:gkFlip .35s var(--sp) both}
+.gg-sheet{animation:ggSheetIn .42s var(--sp) both}
+@media (prefers-reduced-motion:reduce){.gk-in,.gk-flip,.gg-sheet{animation:none}}
+.gk-skels{display:grid;gap:10px}.gk-skel{height:74px;border-radius:var(--r);background:linear-gradient(100deg,var(--surface) 30%,var(--surface-3) 50%,var(--surface) 70%) 0 0/300% 100%;animation:gkShimmer 1.4s linear infinite}.gk-skel.tall{height:130px}
+/* أزرار */
+.gk-btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:0 18px;border:1px solid var(--line);border-radius:16px;background:var(--surface-2);color:var(--ink);font:600 15px "Plex Arabic",sans-serif;cursor:pointer;transition:transform .18s var(--sp),background .2s,opacity .2s;-webkit-tap-highlight-color:transparent;text-decoration:none}
+.gk-btn:active{transform:scale(.94)}.gk-btn:disabled{opacity:.45}
+.gk-btn.gold{background:var(--gg-gold);color:#241800;border-color:transparent;font-weight:700;box-shadow:0 8px 22px rgba(220,171,58,.28)}
+.gk-btn.danger{background:var(--red-bg);color:var(--red);border-color:rgba(255,108,92,.3)}
+.gk-btn.ghost{background:transparent}.gk-btn.sm{min-height:38px;padding:0 13px;font-size:13px;border-radius:13px}.gk-btn.block{width:100%}
+.gk-icon,.gk-icon-link{width:46px;height:46px;border-radius:15px;display:grid;place-items:center;background:var(--surface-2);border:1px solid var(--line);color:var(--ink);flex:none;cursor:pointer;transition:transform .18s var(--sp)}.gk-icon:active,.gk-icon-link:active{transform:scale(.9)}.gk-icon.sm{width:34px;height:34px;border-radius:11px}.gk-icon:disabled{opacity:.3}.gk-icon.flip svg{transform:scaleX(-1)}
+/* وسوم */
+.gk-pill{display:inline-flex;align-items:center;gap:4px;padding:4px 11px;border-radius:99px;font:600 12px "Plex Arabic",sans-serif;white-space:nowrap;background:var(--gray-bg);color:var(--gray-ink)}
+.gk-pill.gold{background:var(--gold-bg);color:var(--gold-ink)}.gk-pill.green{background:var(--green-bg);color:var(--green)}.gk-pill.red{background:var(--red-bg);color:var(--red)}.gk-pill.blue{background:var(--blue-bg);color:var(--blue-ink)}.gk-pill.violet{background:var(--violet-bg);color:var(--violet)}.gk-pill.teal{background:var(--teal-bg);color:var(--teal)}
+/* حقول */
+.gk-form{display:grid;gap:14px}.gk-form.pad{padding:14px}
+.gk-field{display:grid;gap:6px}.gk-field>span{font:600 13px "Plex Arabic",sans-serif;color:var(--ink-2)}.gk-field>small{color:var(--ink-3);font-size:12px}
+.gk-form input:not([type=checkbox]):not([type=file]),.gk-form select,.gk-form textarea,.gk-inline input,.gk-inline select,.gk-composer input,.gk-sheet input:not([type=checkbox]):not([type=file]),.gk-sheet select,.gk-sheet textarea{width:100%;min-height:50px;padding:12px 14px;border-radius:15px;border:1px solid var(--line);background:var(--canvas);color:var(--ink);font:500 15px "Plex Arabic",sans-serif;outline:0;transition:border-color .2s,box-shadow .2s}
+.gk-sheet textarea,.gk-form textarea{min-height:96px;resize:vertical}
+.gk-form input:focus,.gk-form select:focus,.gk-form textarea:focus,.gk-sheet input:focus,.gk-sheet textarea:focus,.gk-sheet select:focus{border-color:var(--gold-500);box-shadow:var(--focus)}
+.gk-sheet input[type=file]{color:var(--ink-2);font-size:13px}
+.gk-line{display:flex;align-items:center;gap:10px;font-weight:500;color:var(--ink)}.gk-line input{width:22px;height:22px;accent-color:#e5b53f}
+.gk-inline{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.gk-inline input,.gk-inline select{flex:1;min-width:110px}
+.gk-err{padding:12px 14px;border-radius:14px;background:var(--red-bg);color:var(--red);font-size:14px;line-height:1.6}.gk-err[hidden]{display:none}
+.gk-switch{position:relative;display:inline-block;width:52px;height:30px;flex:none}.gk-switch input{position:absolute;inset:0;opacity:0;width:100%;height:100%;margin:0;z-index:1}.gk-switch i{position:absolute;inset:0;border-radius:99px;background:var(--surface-3);border:1px solid var(--line);transition:background .25s}.gk-switch i::after{content:"";position:absolute;top:3px;inset-inline-start:3px;width:22px;height:22px;border-radius:50%;background:#aab3c7;transition:transform .3s var(--sp),background .2s}.gk-switch input:checked+i{background:var(--gg-gold);border-color:transparent}.gk-switch input:checked+i::after{transform:translateX(-22px);background:#fff}
+/* رقائق */
+.gk-chips{display:flex;gap:8px;overflow-x:auto;padding:8px 14px;scrollbar-width:none}.gk-chips::-webkit-scrollbar{display:none}
+.gk-chip{flex:none;min-height:40px;padding:0 16px;border-radius:99px;border:1px solid var(--line);background:var(--surface);color:var(--ink-2);font:600 14px "Plex Arabic",sans-serif;cursor:pointer;transition:all .25s var(--sp)}.gk-chip:active{transform:scale(.92)}.gk-chip.on{background:var(--gg-gold);color:#241800;border-color:transparent;box-shadow:0 6px 18px rgba(220,171,58,.3)}
+.gk-sticky{position:sticky;top:var(--top);z-index:8;margin:0 -14px;padding:6px 0 4px;background:linear-gradient(var(--canvas) 78%,transparent);display:grid;gap:2px}.gk-sticky.sub{top:calc(var(--top) + 54px)}.gk-sticky>.gk-search,.gk-sticky>.gk-search-row{margin:0 14px}
+.gk-search{display:flex;align-items:center;gap:10px;flex:1;height:48px;padding:0 14px;border-radius:16px;background:var(--surface);border:1px solid var(--line);color:var(--ink-3)}.gk-search:focus-within{border-color:var(--gold-500);box-shadow:var(--focus)}.gk-search input{flex:1;min-width:0;border:0;background:transparent;color:var(--ink);font:500 15px "Plex Arabic",sans-serif;outline:0}
+.gk-search-row{display:flex;gap:8px;align-items:center}.gk-active-filters{display:flex;gap:6px;flex-wrap:wrap;padding:0 14px}.gk-active-filters:empty{display:none}
+.gk-range{flex:1;display:flex;align-items:center;gap:10px;height:46px;padding:0 14px;border-radius:15px;border:1px solid var(--line);background:var(--surface);color:var(--ink);font:600 14px "Plex Arabic",sans-serif}
+/* مجموعات وصفوف (قوائم أصلية) */
+.gk-group>h4{margin:0 6px 8px;font:700 13px "Plex Arabic",sans-serif;color:var(--ink-3)}
+.gk-group-body,.gk-group{display:grid}.gk-group-body{border-radius:var(--r);background:var(--surface);border:1px solid var(--line);overflow:hidden}.gk-group{gap:0}
+.gk-row{display:flex;align-items:center;gap:12px;width:100%;min-height:64px;padding:12px 14px;border:0;border-bottom:1px solid var(--line-2);background:transparent;color:var(--ink);text-align:start;font:inherit;cursor:pointer;transition:background .15s}.gk-row:last-child{border-bottom:0}.gk-row:active{background:var(--surface-3)}.gk-row.unread{background:rgba(236,196,85,.06)}
+.gk-row-lead{display:grid;place-items:center;flex:none;color:var(--gold-400)}.gk-row-main{flex:1;min-width:0;display:grid;gap:3px}.gk-row-main b{font:600 15px "Plex Arabic",sans-serif}.gk-row-main small{color:var(--ink-3);font-size:12.5px;line-height:1.5}.gk-row-trail{flex:none;display:flex;align-items:center;gap:8px}.gk-row-chev{color:var(--ink-3);flex:none}.gk-row-chev svg{transform:scaleX(-1)}
+.gk-av{width:42px;height:42px;border-radius:50%;object-fit:cover;display:grid;place-items:center;background:var(--gg-gold);color:#241800;font:800 17px "Tajawal Go",sans-serif;flex:none}
+.gk-kvs{display:grid;grid-template-columns:1fr 1fr;gap:10px 14px;padding:14px;border-radius:var(--r);background:var(--surface);border:1px solid var(--line)}.gk-kv{display:grid;gap:3px;min-width:0}.gk-kv small{color:var(--ink-3);font-size:12px}.gk-kv b{font:600 14px "Plex Arabic",sans-serif;overflow-wrap:anywhere}
+.gk-empty{display:grid;justify-items:center;gap:8px;padding:44px 20px;text-align:center;color:var(--ink-3)}.gk-empty b{color:var(--ink);font-size:16px}.gk-empty small{font-size:13px;line-height:1.7}.gk-empty-ico{width:72px;height:72px;border-radius:24px;display:grid;place-items:center;background:var(--surface-2);color:var(--gold-400)}
+/* FAB */
+.gk-fab{position:fixed;z-index:30;inset-inline-end:16px;bottom:calc(var(--gg-tab) + var(--sab) + 18px);height:56px;padding:0 20px;border-radius:20px;border:0;display:flex;align-items:center;gap:9px;background:var(--gg-gold);color:#241800;font:800 15px "Plex Arabic",sans-serif;box-shadow:0 14px 34px rgba(220,171,58,.38);animation:gkIn .6s var(--sp) both;transition:transform .2s var(--sp)}.gk-fab:active{transform:scale(.92)}
+.gk-mini-fab{position:fixed;z-index:30;inset-inline-start:16px;bottom:calc(var(--gg-tab) + var(--sab) + 18px);width:56px;height:56px;border-radius:19px;border:1px solid var(--line);background:var(--surface-2);color:var(--gold-400);display:grid;place-items:center}
+.gk-selecting .gk-fab,.gk-selecting .gk-mini-fab{display:none}
+/* الورقة السفلية */
+.gk-sheet-head{display:flex;align-items:flex-start;justify-content:space-between;gap:10px;margin:0 0 12px}.gk-sheet-head h3{margin:2px 0 0;font:800 20px "Tajawal Go","Plex Arabic",sans-serif}.gk-sheet-head small{color:var(--ink-3);font-size:13px}
+.gk-sheet.tall{min-height:80dvh}.gk-sheet-foot{position:sticky;bottom:-22px;display:flex;gap:10px;padding:12px 0 2px;margin-top:14px;background:linear-gradient(transparent,var(--sheet2) 28%)}.gk-sheet-foot>*{flex:1}
+.gk-confirm{margin:6px 2px 4px;line-height:1.9;color:var(--ink-2)}
+/* حلقة */
+.gk-ring{--c:var(--gold-400);width:var(--s,64px);height:var(--s,64px);border-radius:50%;display:grid;place-items:center;flex:none;background:conic-gradient(var(--c) calc(var(--p)*1%),var(--surface-3) 0)}.gk-ring::before{content:"";grid-area:1/1;width:calc(100% - 9px);height:calc(100% - 9px);border-radius:50%;background:var(--surface)}.gk-ring span{grid-area:1/1;z-index:1;font:800 calc(var(--s)*.26) "Tajawal Go",sans-serif;color:var(--ink)}
+/* لوحة المعلومات */
+.gk-car{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;padding:4px 2px 8px;scrollbar-width:none}.gk-car::-webkit-scrollbar{display:none}
+.gk-kpi{--t:var(--gold-400);--tb:var(--gold-bg);position:relative;flex:0 0 78%;scroll-snap-align:center;min-height:156px;padding:18px;border-radius:26px;border:1px solid var(--line);background:linear-gradient(150deg,var(--tb),var(--surface) 70%);display:grid;align-content:space-between;text-align:start;color:var(--ink);overflow:hidden;animation:gkIn .6s var(--sp) both;animation-delay:calc(var(--i,0)*70ms);transition:transform .2s var(--sp)}.gk-kpi:active{transform:scale(.96)}
+.gk-kpi.red{--t:var(--red);--tb:var(--red-bg)}.gk-kpi.green{--t:var(--green);--tb:var(--green-bg)}.gk-kpi.violet{--t:var(--violet);--tb:var(--violet-bg)}.gk-kpi.blue{--t:var(--blue-ink);--tb:var(--blue-bg)}.gk-kpi.teal{--t:var(--teal);--tb:var(--teal-bg)}
+.gk-kpi-ico{width:48px;height:48px;border-radius:16px;display:grid;place-items:center;background:var(--tb);color:var(--t)}.gk-kpi strong{font:800 46px/1 "Tajawal Go",sans-serif;color:var(--t)}.gk-kpi small{color:var(--ink-2);font-size:14px}.gk-kpi-go{position:absolute;top:18px;inset-inline-end:18px;color:var(--ink-3)}
+.gk-car.mini .gk-kpi,.gk-kpi.sm{flex:0 0 40%;min-height:112px;padding:14px;border-radius:22px}.gk-kpi.sm strong{font-size:28px}
+.gk-dots{display:flex;justify-content:center;gap:6px;margin-top:2px}.gk-dots i{width:6px;height:6px;border-radius:9px;background:var(--line);transition:all .3s var(--sp)}.gk-dots i.on{width:22px;background:var(--gold-400)}
+.gk-quick-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}.gk-quick{display:grid;justify-items:center;gap:9px;padding:16px 6px;border-radius:22px;border:1px solid var(--line);background:var(--surface);color:var(--ink);font:600 13px "Plex Arabic",sans-serif;transition:transform .2s var(--sp)}.gk-quick:active{transform:scale(.92)}.gk-quick-ico{position:relative;width:52px;height:52px;border-radius:18px;display:grid;place-items:center;background:var(--surface-3);color:var(--gold-400)}
+.gk-panel{padding:16px;border-radius:var(--r);background:var(--surface);border:1px solid var(--line)}.gk-panel-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px}.gk-panel-head h4{margin:0;font-size:15px}
+.gk-spark{display:flex;align-items:flex-end;gap:5px;height:120px}.gk-spark-bar{flex:1;height:100%;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;gap:5px;border:0;background:none;color:var(--ink-3);padding:0}.gk-spark-bar i{display:block;width:100%;height:var(--h);border-radius:8px 8px 3px 3px;background:linear-gradient(var(--gold-300),var(--gold-600));transform-origin:bottom;animation:gkBar .7s var(--sp) both;animation-delay:calc(var(--i)*40ms)}.gk-spark-bar small{font-size:10px}@keyframes gkBar{from{transform:scaleY(0)}}
+/* بطاقات البلاغات */
+.gk-feed{display:grid;gap:12px}
+
+.gk-order{position:relative;display:flex;gap:12px;padding:15px;border-radius:22px;background:var(--surface);border:1px solid var(--line);transition:border-color .2s,background .2s,transform .2s}.gk-order:active{background:var(--surface-2)}
+.gk-order::before{content:"";position:absolute;inset-block:14px;inset-inline-start:0;width:4px;border-radius:0 4px 4px 0;background:var(--gold-500)}.gk-order[data-st=completed]::before{background:var(--green)}.gk-order[data-st=cancelled]::before,.gk-order[data-st=not_completed]::before{background:var(--red)}.gk-order[data-st=needs_parts]::before{background:var(--blue)}.gk-order[data-st=pending_followup]::before{background:var(--violet)}
+.gk-order.sel{border-color:var(--gold-400);background:linear-gradient(var(--gold-bg),var(--surface))}
+.gk-order-main{flex:1;min-width:0;display:grid;gap:7px}.gk-order-top{display:flex;justify-content:space-between;gap:8px;align-items:center}.gk-order-top b{font:700 16px "Plex Arabic",sans-serif}.gk-order-sub{display:flex;gap:10px;flex-wrap:wrap;color:var(--ink-3);font-size:12.5px}.gk-order-addr{display:flex;gap:6px;color:var(--ink-2);font-size:13px;line-height:1.5}.gk-order-addr svg{flex:none;margin-top:2px}
+.gk-order-foot{display:flex;justify-content:space-between;gap:8px;font-size:12.5px;color:var(--ink-2)}.gk-tech,.gk-date{display:inline-flex;align-items:center;gap:5px}.gk-tech.none{color:var(--gold-ink)}
+.gk-check{position:relative;flex:none;width:28px;height:28px;margin-top:2px}.gk-check.off{visibility:hidden}.gk-check input{position:absolute;inset:-8px;width:44px;height:44px;opacity:0;margin:0;z-index:2}.gk-check i{position:absolute;inset:0;border-radius:9px;border:2px solid var(--ink-3);background:transparent;transition:all .25s var(--sp)}.gk-check input:checked+i{background:var(--gg-gold);border-color:transparent}.gk-check input:checked+i::after{content:"";position:absolute;inset:5px 7px 8px 7px;border:solid #241800;border-width:0 3px 3px 0;transform:rotate(40deg)}
+.gk-selbar{position:fixed;z-index:50;inset-inline:12px;bottom:calc(var(--sab) + 14px);display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:24px;background:var(--glass2);backdrop-filter:blur(16px);border:1px solid rgba(236,196,85,.4);box-shadow:0 18px 50px rgba(0,0,0,.6);animation:gkIn .45s var(--sp) both}.gk-selbar[hidden]{display:none}
+.gk-selbar-x{width:42px;height:42px;border-radius:14px;border:0;background:var(--surface-3);color:var(--ink);display:grid;place-items:center}.gk-selbar-count{flex:1;display:grid;line-height:1.2}.gk-selbar-count b{font:800 22px "Tajawal Go",sans-serif;color:var(--gold-300)}.gk-selbar-count small{color:var(--ink-3);font-size:11px}.gk-selbar-all{border:0;background:none;color:var(--gold-ink);font:700 13px "Plex Arabic",sans-serif;padding:8px}.gk-selbar-go{display:flex;align-items:center;gap:8px;height:46px;padding:0 20px;border-radius:16px;border:0;background:var(--gg-gold);color:#241800;font:800 15px "Plex Arabic",sans-serif}
+.gk-selecting .gg-tabbar{transform:translateY(160%);opacity:0;pointer-events:none}
+.gk-pick{display:grid;gap:8px}.gk-pick-row{display:flex;align-items:center;gap:12px;padding:11px 14px;border-radius:18px;border:1px solid var(--line);background:var(--surface);color:var(--ink);text-align:start;transition:all .2s var(--sp)}.gk-pick-row b{flex:1;font-size:15px}.gk-pick-row i{opacity:0;color:#241800;width:28px;height:28px;border-radius:50%;display:grid;place-items:center;background:var(--gg-gold);transform:scale(.4);transition:all .25s var(--sp)}.gk-pick-row.on{border-color:var(--gold-400);background:var(--gold-bg)}.gk-pick-row.on i{opacity:1;transform:none}
+.gk-note{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:10px 14px;border-radius:16px;background:var(--gold-bg);color:var(--gold-ink);font-size:13px}.gk-note[hidden]{display:none}
+.gk-more{display:grid;justify-items:center;padding:6px 0}.gk-total{color:var(--ink-3);font-size:12.5px;text-align:center;display:block}
+.gk-dup{padding:14px;border-radius:18px;background:var(--red-bg);display:grid;gap:8px}.gk-dup h4{margin:0;color:var(--red);font-size:14px}.gk-dup small{display:block;color:var(--ink-2)}
+/* تفاصيل البلاغ */
+.gk-hero-order{display:flex;justify-content:space-between;gap:10px;align-items:flex-start}.gk-hero-order h2{margin:0 0 3px;font:800 22px "Tajawal Go",sans-serif}.gk-hero-order small{color:var(--ink-3)}
+.gk-acts{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:8px}.gk-act{display:grid;justify-items:center;gap:6px;padding:13px 6px;border-radius:18px;background:var(--surface-2);border:1px solid var(--line);color:var(--ink);font:600 12px "Plex Arabic",sans-serif;text-decoration:none;transition:transform .2s var(--sp)}.gk-act:active{transform:scale(.92)}.gk-act.green{color:var(--green);background:var(--green-bg)}.gk-act.blue{color:var(--blue-ink);background:var(--blue-bg)}.gk-acts .gk-btn{min-height:44px}
+.gk-visit{display:grid;gap:10px;padding:14px;border-radius:20px;background:var(--surface);border:1px solid var(--line)}.gk-visit-top{display:flex;justify-content:space-between;gap:8px;align-items:center}.gk-visit-top small{color:var(--ink-3)}.gk-visit-acts{display:flex;gap:8px;flex-wrap:wrap}
+.gk-note-c{padding:10px 12px;border-radius:14px;background:var(--surface-2);font-size:14px;line-height:1.7}.gk-note-c small{display:block;color:var(--ink-3);font-size:11.5px;margin-top:3px}
+.gk-files{display:flex;gap:8px;flex-wrap:wrap}.gk-files a{width:72px;height:72px;border-radius:16px;overflow:hidden;display:grid;place-items:center;background:var(--surface-3);color:var(--gold-400)}.gk-files img{width:100%;height:100%;object-fit:cover}.gk-files.big a{width:calc(33.3% - 6px);height:96px}
+.gk-tl{position:relative;display:grid;gap:14px;padding-inline-start:22px}.gk-tl::before{content:"";position:absolute;inset-block:8px;inset-inline-start:6px;width:2px;background:linear-gradient(var(--gold-500),var(--line))}.gk-tl-i{position:relative;display:flex}.gk-tl-i>i{position:absolute;inset-inline-start:-22px;top:5px;width:14px;height:14px;border-radius:50%;background:var(--canvas);border:3px solid var(--gold-400)}.gk-tl-i div{display:grid;gap:2px}.gk-tl-i b{font-size:14px}.gk-tl-i small{color:var(--ink-3);font-size:12.5px;line-height:1.6}
+/* المتابعة */
+.gk-deck{display:grid}.gk-deck-nav{display:flex;align-items:center;justify-content:center;gap:22px;color:var(--ink-2);font-weight:700}
+.gk-review{display:grid;gap:14px;padding:18px;border-radius:28px;background:linear-gradient(160deg,var(--surface-2),var(--surface));border:1px solid var(--line);box-shadow:var(--shadow)}.gk-review header{display:flex;justify-content:space-between;gap:10px}.gk-review h3{margin:0;font:800 21px "Tajawal Go",sans-serif}.gk-review header small{color:var(--ink-3)}.gk-col-end{display:grid;gap:6px;justify-items:end;align-content:start}
+.gk-quote{padding:14px;border-radius:18px;background:var(--canvas);border-inline-start:3px solid var(--gold-400)}.gk-quote small{color:var(--gold-ink)}.gk-quote p{margin:6px 0 0;line-height:1.9;white-space:pre-wrap;overflow-wrap:anywhere}
+.gk-decide{display:grid;grid-template-columns:1fr 1.2fr 1.6fr;gap:8px}.gk-decide.two{grid-template-columns:1fr 1.6fr}.gk-decide .gk-btn{min-height:54px;padding:0 8px}
+/* الأرشيف */
+.gk-timeline{display:grid;gap:16px}.gk-day>h5{position:sticky;top:calc(var(--top) + 100px);margin:0 0 8px;padding:2px 6px;font:700 13px "Plex Arabic",sans-serif;color:var(--gold-ink)}
+.gk-tl-card{display:grid;gap:6px;width:100%;margin-bottom:8px;padding:13px 14px;border-radius:18px;background:var(--surface);border:1px solid var(--line);color:var(--ink);text-align:start;position:relative;transition:transform .2s var(--sp)}.gk-tl-card:active{transform:scale(.97)}.gk-tl-card small{color:var(--ink-3)}.gk-tl-top{display:flex;justify-content:space-between;gap:8px}.gk-tl-meta{display:flex;gap:12px;flex-wrap:wrap;color:var(--ink-2);font-size:12.5px;align-items:center}.gk-tl-meta span{display:inline-flex;gap:4px;align-items:center}.gk-tl-meta .star{color:var(--gold-300)}
+/* تقارير */
+.gk-reports{display:grid;gap:12px}.gk-totals{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}.gk-totals .gk-total{padding:12px 4px;border-radius:18px;background:var(--surface);border:1px solid var(--line);display:grid;gap:2px;text-align:center}.gk-totals strong{font:800 24px "Tajawal Go",sans-serif}.gk-totals small{font-size:11px;color:var(--ink-3)}.gk-totals .green strong{color:var(--green)}.gk-totals .violet strong{color:var(--violet)}.gk-totals .red strong{color:var(--red)}.gk-totals .blue strong{color:var(--blue-ink)}
+.gk-rep{display:grid;gap:12px;padding:15px;border-radius:22px;background:var(--surface);border:1px solid var(--line)}.gk-rep header{display:flex;align-items:center;gap:12px}.gk-rep header>div{flex:1;display:grid}.gk-rep header small{color:var(--ink-3)}.gk-rep footer{display:flex;justify-content:space-between;color:var(--ink-2);font-size:13px}
+.gk-bars{display:grid;gap:8px}.gk-bar{display:grid;grid-template-columns:78px 1fr 28px;align-items:center;gap:8px;font-size:12px}.gk-bar small{color:var(--ink-3)}.gk-bar>div{height:8px;border-radius:9px;background:var(--surface-3);overflow:hidden}.gk-bar i{display:block;height:100%;width:var(--w);border-radius:9px;background:var(--gold-400);animation:gkW .8s var(--sp) both}.gk-bar i.violet{background:var(--violet)}.gk-bar i.red{background:var(--red)}.gk-bar i.blue{background:var(--blue)}.gk-bar i.teal{background:var(--teal)}.gk-bar i.gray{background:var(--ink-3)}@keyframes gkW{from{width:0}}
+/* شكاوى */
+.gk-ticket{display:flex;gap:12px;width:100%;padding:14px;border-radius:22px;background:var(--surface);border:1px solid var(--line);color:var(--ink);text-align:start;transition:transform .2s var(--sp)}.gk-ticket:active{transform:scale(.97)}.gk-ticket-id{flex:none;width:46px;height:46px;border-radius:15px;display:grid;place-items:center;background:var(--red-bg);color:var(--red);font:800 13px "Tajawal Go",sans-serif}.gk-ticket.resolved .gk-ticket-id,.gk-ticket.closed .gk-ticket-id{background:var(--green-bg);color:var(--green)}.gk-ticket.in_progress .gk-ticket-id{background:var(--gold-bg);color:var(--gold-ink)}
+.gk-ticket-main{flex:1;min-width:0;display:grid;gap:6px}.gk-ticket-top,.gk-ticket-foot{display:flex;justify-content:space-between;gap:8px;align-items:center}.gk-ticket small{color:var(--ink-3);font-size:12.5px}
+.gk-thread{display:grid;gap:8px}.gk-bub{max-width:86%;padding:10px 13px;border-radius:18px;line-height:1.8;font-size:14.5px;overflow-wrap:anywhere}.gk-bub small{display:block;font-size:11px;opacity:.7;margin-top:3px}.gk-bub.in{background:var(--surface-3);border-end-start-radius:5px;justify-self:start}.gk-bub.out{background:var(--bub-own);color:var(--bub-own-ink);border-end-end-radius:5px;justify-self:end}.gk-bub.res{background:var(--green-bg);color:var(--green);justify-self:stretch;max-width:100%}
+.gk-composer{display:flex;gap:8px;position:sticky;bottom:0}.gk-send{width:50px;height:50px;border-radius:50%;border:0;background:var(--gg-gold);color:#241800;display:grid;place-items:center;flex:none}.gk-send svg{transform:scaleX(-1)}
+/* مخزن ومالية */
+.gk-wh,.gk-fin{display:grid;gap:12px}.gk-stock{min-width:48px;height:48px;padding:0 6px;border-radius:15px;display:grid;place-items:center;font:800 16px "Tajawal Go",sans-serif;background:var(--green-bg);color:var(--green)}.gk-stock.low{background:var(--red-bg);color:var(--red)}.gk-stock.off{background:var(--gray-bg);color:var(--gray-ink)}
+.gk-req,.gk-adv,.gk-slip{display:grid;gap:12px;padding:15px;border-radius:22px;background:var(--surface);border:1px solid var(--line)}.gk-req header,.gk-adv header,.gk-slip header{display:flex;justify-content:space-between;gap:10px;align-items:flex-start}.gk-req header small,.gk-adv header small,.gk-slip header small{display:block;color:var(--ink-3);margin-top:2px}
+.gk-lines{list-style:none;margin:0;padding:0;display:grid;gap:8px}.gk-lines li{display:flex;align-items:center;gap:10px;padding:9px 12px;border-radius:14px;background:var(--canvas)}.gk-lines li span{flex:1}.gk-lines em{font-style:normal;color:var(--ink-2);font-weight:700}
+.gk-wallet{position:relative;padding:22px;border-radius:30px;overflow:hidden;background:var(--wallet-bg);border:1px solid rgba(236,196,85,.35);box-shadow:0 20px 50px rgba(0,0,0,.5)}.gk-wallet::after{content:"";position:absolute;width:220px;height:220px;border-radius:50%;inset-block-start:-90px;inset-inline-start:-60px;background:rgba(236,196,85,.12)}.gk-wallet>small{color:var(--gold-ink)}.gk-wallet-n{display:flex;align-items:baseline;gap:8px;margin:6px 0 16px}.gk-wallet-n strong{font:800 44px/1 "Tajawal Go",sans-serif;color:var(--wallet-n)}.gk-wallet-n span{color:var(--ink-2)}
+.gk-wallet-sub{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;position:relative;z-index:1}.gk-wallet-sub small{display:block;color:var(--ink-3);font-size:11.5px}.gk-wallet-sub b{font:700 16px "Tajawal Go",sans-serif}.pos{color:var(--green)}.neg{color:var(--red)}
+.gk-amt{display:flex;align-items:center;gap:8px}.gk-amt b{font:800 16px "Tajawal Go",sans-serif}.gk-adv-amt{display:grid;justify-items:end;gap:6px}.gk-adv-amt b{font:800 22px "Tajawal Go",sans-serif}.gk-slip-net{text-align:end}.gk-slip-net b{font:800 24px "Tajawal Go",sans-serif;color:var(--gold-300)}
+.gk-monthrow{display:flex;align-items:center;gap:10px;margin:0 14px 4px;padding:6px 14px;border-radius:16px;background:var(--surface);border:1px solid var(--line);color:var(--gold-400)}.gk-monthrow span{flex:1;font-weight:600;color:var(--ink-2)}.gk-monthrow input{background:transparent;border:0;color:var(--ink);font:600 15px "Plex Arabic",sans-serif;min-height:38px}
+/* فريق وإعدادات */
+.gk-perms{display:grid;gap:2px;border-radius:16px;background:var(--canvas);padding:4px 12px;margin-top:8px}.gk-perm{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:10px 0;border-bottom:1px solid var(--line-2);font-size:14px}.gk-perm:last-child{border:0}
+.gk-brand{display:grid;gap:10px;padding:14px;border-radius:18px;background:var(--surface);border:1px solid var(--line)}.gk-brand header{display:flex;justify-content:space-between;align-items:center}.gk-tags{display:flex;gap:6px;flex-wrap:wrap}.gk-canvas{width:100%;max-height:420px;object-fit:contain;touch-action:none;border-radius:16px;border:1px solid var(--line);background:var(--canvas)}
+.gk-guide{display:grid;gap:8px}.gk-guide img{width:100%;border-radius:16px}.gk-guide p{margin:0;color:var(--ink-2)}.gk-lines-edit{display:grid;gap:10px}
+/* رقم أصل الأقسام الفنية (يعيد طلاء ما بقي من نسخة الموقع) */
+html.gg .tech-main .card,html.gg .tech-main .job-detail{border-radius:22px;background:var(--surface);border:1px solid var(--line);box-shadow:none}
+html.gg .tech-main .stat{border-radius:18px;background:var(--surface-2);border:1px solid var(--line)}
+/* إصلاحات */
+.gk-page>*,.gk-page section,.gk-car{min-width:0;max-width:100%}
+html.gg .gk-search input{border:0!important;background:transparent!important;box-shadow:none!important;min-height:0!important;padding:0!important;height:100%}
+.gk-swipe-back{opacity:0;transition:opacity .15s}.gk-swipe:has(.gk-order.drag) .gk-swipe-back,.gk-swipe:has(.gk-order[style*="translateX"]) .gk-swipe-back{opacity:1}
+.gk-order,.gk-order.sel{background-color:var(--surface)}.gk-order.sel{background-image:linear-gradient(var(--gold-bg),var(--gold-bg))}
+html.gg .tech-main .card:not(.job-detail):not(.gk-x){padding:16px;margin-bottom:12px}
+html.gg .tech-main .card h2{margin:0 0 12px;font:800 20px "Tajawal Go",sans-serif}
+.gk-rep header>.gk-ring{flex:none;display:grid}
+.gk-decide{grid-template-columns:1fr 1.25fr 1.5fr}.gk-decide .gk-btn{font-size:14px;white-space:nowrap}
+/* مرفقات + عارض الوسائط الداخلي + تواريخ الجهاز + مرشحات التاريخ */
+.gk-thumb{border:0;padding:0;border-radius:16px;overflow:hidden;width:72px;height:72px;display:grid;place-items:center;background:var(--surface-3);color:var(--gold-400);cursor:pointer;transition:transform .2s var(--sp)}.gk-thumb:active{transform:scale(.92)}.gk-thumb img{width:100%;height:100%;object-fit:cover}.gk-thumb span{display:grid;justify-items:center}.gk-thumb small{font-size:10px}.gk-files.big .gk-thumb{width:calc(33.3% - 6px);height:96px}
+.gk-dev{display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px;padding:10px 12px;border-radius:16px;background:var(--canvas);font-size:13px;color:var(--ink-2)}.gk-dev b{color:var(--ink)}.gk-lock{display:inline-flex;align-items:center;gap:4px;color:var(--gold-ink);font-size:12px}
+.gk-gv{color:var(--gold-ink)}.gk-chips.date{padding-top:2px;align-items:center}.gk-chips.date>svg{flex:none;color:var(--ink-3)}.gk-chip.sm{min-height:34px;padding:0 13px;font-size:12.5px}
+html.gg .chat-lightbox{background:rgba(3,5,10,.97);animation:ggFade .25s both}
+html.gg .lb-top{padding:calc(var(--sat) + 10px) 14px 10px;background:linear-gradient(rgba(0,0,0,.7),transparent)}
+html.gg .lb-btn,html.gg .lb-nav{background:var(--glass2);border:1px solid rgba(236,196,85,.3);color:var(--gold-300);backdrop-filter:blur(10px)}
+html.gg .lb-cap{color:var(--ink-2);padding-bottom:calc(var(--sab) + 16px)}html.gg .lb-count{color:var(--gold-ink)}
+html.gg .lb-stage img{animation:gkIn .35s var(--sp) both}
+
+/* ═══════ المظهر الفاتح (يحافظ على الهوية الذهبية · تباين نص ≥ 4.5:1) ═══════ */
+html.gg.light{
+  --canvas:#f5f2ea; --surface:#ffffff; --surface-2:#faf7f0; --surface-3:#eee9dc;
+  --ink:#141a2b; --ink-2:#39435a; --ink-3:#586178; --line:#ded7c6; --line-2:#ebe5d6;
+  --navy-950:#ffffff; --navy-900:#faf7f0; --navy-800:#141a2b; --navy-700:#39435a;
+  --blue:#1d6fc4; --blue-soft:rgba(29,111,196,.1); --blue-ink:#0b5cad; --blue-bg:rgba(29,111,196,.12);
+  --gold-300:#9a6b00; --gold-400:#b07d00; --gold-500:#c18f12; --gold-600:#a87500; --gold-bg:rgba(214,160,30,.16); --gold-ink:#6f4d00;
+  --green:#0a7347; --green-bg:rgba(10,115,71,.11); --red:#b3261e; --red-bg:rgba(179,38,30,.1);
+  --violet:#5a3fc2; --violet-bg:rgba(90,63,194,.1); --teal:#0a736d; --teal-bg:rgba(10,115,109,.1);
+  --gray-bg:rgba(20,26,43,.07); --gray-ink:#3d465c;
+  --shadow-sm:0 1px 2px rgba(60,45,10,.08),0 2px 10px rgba(60,45,10,.06); --shadow:0 8px 28px rgba(60,45,10,.12); --shadow-lg:0 24px 60px rgba(60,45,10,.22);
+  --focus:0 0 0 3px rgba(193,143,18,.35);
+  --ov:20,26,43; --sheet1:#ffffff; --sheet2:#faf7f0; --glass:rgba(250,247,240,.86); --glass2:rgba(255,255,255,.95); --scrim:rgba(20,26,43,.45);
+  --bub-own:#f4dd93; --bub-own-ink:#2e2200; --bub-in:#ffffff; --chat-bg:#efe9db;
+  --wallet-bg:linear-gradient(150deg,#fff1bf,#efc65a 70%,#dfa62c); --wallet-n:#2e2200;
+  color-scheme:light;
+}
+html.gg.light body{background:var(--canvas);color:var(--ink)}
+html.gg.light body::after{opacity:.5}
+html.gg.light .gk-wallet>small,html.gg.light .gk-wallet-sub small,html.gg.light .gk-wallet-n span{color:#4a3600}
+html.gg.light .gk-wallet-sub b,html.gg.light .gk-wallet .pos,html.gg.light .gk-wallet .neg{color:#2e2200}
+html.gg.light .gk-wallet::after{background:rgba(255,255,255,.35)}
+html.gg.light .gk-btn.gold,html.gg.light .gk-chip.on{box-shadow:0 6px 16px rgba(193,143,18,.3)}
+html.gg.light .gk-kpi{background:linear-gradient(150deg,var(--tb),var(--surface) 75%)}
+html.gg.light .gk-skel{background:linear-gradient(100deg,var(--surface-3) 30%,var(--surface) 50%,var(--surface-3) 70%) 0 0/300% 100%}
+html.gg.light .gk-sticky{background:linear-gradient(var(--canvas) 78%,transparent)}
+html.gg.light .gg-sheet{background:linear-gradient(180deg,var(--sheet1),var(--sheet2));border-color:var(--line)}
+html.gg.light .gk-sheet-foot{background:linear-gradient(transparent,var(--sheet2) 28%)}
+html.gg.light .gg-tabbar{background:var(--glass2);border-color:var(--line);box-shadow:0 10px 30px rgba(60,45,10,.18)}
+html.gg.light .gg-appbar{color:var(--ink)}
+
+/* ═══ السحب لكشف الإجراءات ═══ */
+.gk-swipe{position:relative;border-radius:22px;overflow:hidden;touch-action:pan-y;background:var(--surface-3)}
+.gk-swipe-back{position:absolute;inset:0;display:flex;justify-content:flex-start;align-items:stretch;background:var(--surface-3);opacity:1}
+.gk-swipe-act{width:var(--aw,62px);flex:none;display:grid;place-content:center;justify-items:center;gap:5px;border:0;background:var(--blue-bg);color:var(--blue-ink);font:700 11px "Plex Arabic",sans-serif;transition:transform .2s var(--sp);padding:0}
+.gk-swipe-act:active{transform:scale(.9)}.gk-swipe-act.green{background:var(--green-bg);color:var(--green)}.gk-swipe-act.gold{background:var(--gold-bg);color:var(--gold-ink)}.gk-swipe-act.wa{background:rgba(37,160,90,.16);color:var(--green)}.gk-swipe-act.red{background:var(--red-bg);color:var(--red)}
+.gk-swipe>.gk-order{position:relative;transition:transform .5s var(--sp);will-change:transform;padding-inline-end:30px}.gk-swipe>.gk-order.drag{transition:none}
+.gk-swipe-grip{position:absolute;inset-inline-end:4px;top:50%;translate:0 -50%;width:22px;height:46px;border:0;background:transparent;display:grid;grid-auto-flow:row;justify-content:center;align-content:center;gap:4px;padding:0}
+.gk-swipe-grip i{width:4px;height:4px;border-radius:50%;background:var(--ink-3);display:block;margin:auto}
+.gk-swipe:not(.is-open) .gk-swipe-grip{animation:gkNudge 2.4s ease-in-out 1.2s 2}@keyframes gkNudge{0%,100%{transform:none}30%{transform:translateX(5px)}60%{transform:translateX(-3px)}}
+.gk-seen{display:inline-flex;align-items:center;gap:5px;width:fit-content;padding:3px 10px;border-radius:99px;font:600 12px "Plex Arabic",sans-serif}.gk-seen.no{background:rgba(214,160,30,.18);color:var(--gold-ink)}.gk-seen.ok{background:var(--green-bg);color:var(--green)}
+/* مبدّل المظهر */
+.gk-theme{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;padding:5px;border-radius:18px;background:var(--surface-3)}.gk-theme button{display:flex;align-items:center;justify-content:center;gap:7px;min-height:46px;border:0;border-radius:14px;background:transparent;color:var(--ink-2);font:600 14px "Plex Arabic",sans-serif;transition:all .3s var(--sp)}.gk-theme button.on{background:var(--gg-gold);color:var(--on-gold);box-shadow:0 4px 14px rgba(193,143,18,.3)}
+.gk-theme-wrap{display:grid;gap:8px}.gk-theme-wrap small{color:var(--ink-3);font-weight:600;padding-inline:4px}
+/* لوجو الماركة */
+.gk-logo-ctl{display:flex;align-items:center;gap:12px;flex-wrap:wrap}.gk-logo-thumb{width:54px;height:54px;object-fit:contain;border-radius:12px;background:#fff;border:1px solid var(--line);padding:4px}.gk-logo-none{width:54px;height:54px;border-radius:12px;display:grid;place-items:center;background:var(--surface-3);color:var(--ink-3)}
+/* التوقيع */
+html.gg .sig-box{min-height:132px;border:2px dashed var(--gold-500);border-radius:20px;background:var(--surface);color:var(--gold-ink)}
+html.gg .sig-plus{background:var(--gg-gold);color:var(--on-gold);box-shadow:0 8px 20px rgba(193,143,18,.35)}
+html.gg .sig-box.signed{border-style:solid;border-color:var(--green);background:#fff}html.gg .sig-redo{color:#39435a}
+html.gg .sig-overlay{background:var(--canvas);animation:gkIn .3s var(--sp) both}html.gg .sig-top{color:var(--ink)}
+html.gg .sig-eraser{background:var(--red-bg);border-color:transparent;color:var(--red);min-height:48px}
+html.gg .sig-surface{background:#fff;border:2px dashed var(--gold-500);box-shadow:none}html.gg .sig-surface::after{border-color:#c9c2b0}
+html.gg .sig-hint{color:#5b6577}
+html.gg .sig-btn{background:var(--surface-2);border:1px solid var(--line);color:var(--ink)}html.gg .sig-btn.ok{background:var(--gg-gold);border-color:transparent;color:var(--on-gold)}
+.gk-chip.sm{min-height:38px}.gk-swipe-grip{width:30px}

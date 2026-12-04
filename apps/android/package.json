@@ -1,0 +1,25 @@
+{
+  "name": "golden-android",
+  "version": "2.0.0",
+  "private": true,
+  "description": "Golden Maintenance Center - Android app (Capacitor)",
+  "scripts": {
+    "sync-web": "node ../scripts/sync-web.mjs android",
+    "setup": "node scripts/setup-android.mjs",
+    "build:apk": "npm run sync-web && node scripts/setup-android.mjs && cd android && ./gradlew assembleDebug"
+  },
+  "dependencies": {
+    "@capacitor/android": "^6.2.0",
+    "@capacitor/app": "^6.0.2",
+    "@capacitor/filesystem": "^6.0.2",
+    "@capacitor/share": "^6.0.3",
+    "@capacitor/push-notifications": "^6.0.3",
+    "@capacitor/core": "^6.2.0",
+    "@capacitor/status-bar": "^6.0.2",
+    "@capacitor/splash-screen": "^6.0.3",
+    "sharp": "^0.33.5"
+  },
+  "devDependencies": {
+    "@capacitor/cli": "^6.2.0"
+  }
+}

@@ -1,0 +1,1 @@
+try { const t = localStorage.getItem("golden_theme"); if (t === "dark" || t === "light") document.documentElement.dataset.theme = t; else if (matchMedia("(prefers-color-scheme: dark)").matches) document.documentElement.dataset.theme = "dark"; if (localStorage.getItem("golden_side") === "1") document.documentElement.classList.add("side-collapsed"); } catch {}
