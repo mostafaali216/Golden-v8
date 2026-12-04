@@ -70,11 +70,13 @@ jobs:
           KEY_ALIAS: ${{ secrets.KEY_ALIAS }}
           KEY_PASSWORD: ${{ secrets.KEY_PASSWORD }}
         run: |
+          if [ "$HAS_KEYSTORE" = "true" ]; then
+            export KEYSTORE_PATH="$RUNNER_TEMP/golden.jks"
+          fi
           npm run sync-web
           node scripts/setup-android.mjs
           cd android
           if [ "$HAS_KEYSTORE" = "true" ]; then
-            export KEYSTORE_PATH="$RUNNER_TEMP/golden.jks"
             ./gradlew assembleRelease
           else
             ./gradlew assembleDebug
