@@ -1,10 +1,20 @@
 // يجهّز مشروع أندرويد: يضيف المنصة، الصلاحيات، وأيقونة Golden. يُشغَّل بعد sync-web.
 import { execSync } from "node:child_process";
-import { existsSync, readFileSync, writeFileSync, mkdirSync, readdirSync, renameSync } from "node:fs";
+import { existsSync, readFileSync, writeFileSync, mkdirSync, readdirSync, renameSync, copyFileSync } from "node:fs";
 import { resolve, dirname } from "node:path";
 import { fileURLToPath } from "node:url";
 const here = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 const run = c => execSync(c, { cwd: here, stdio: "inherit" });
+const capacitorRuntime = resolve(here, "node_modules/@capacitor/core/dist/capacitor.js");
+const webRuntime = resolve(here, "www/capacitor.js");
+
+if (!existsSync(capacitorRuntime)) {
+  throw new Error("Capacitor runtime not found: " + capacitorRuntime);
+}
+
+copyFileSync(capacitorRuntime, webRuntime);
+console.log("✔ Capacitor runtime copied to www");
+
 if (!existsSync(resolve(here, "android"))) run("npx cap add android");
 run("npx cap sync android");
 // الصلاحيات

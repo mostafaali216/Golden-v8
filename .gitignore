@@ -4,3 +4,6 @@ data
 apps/android/google-services.json
 *.jks
 *.keystore
+apps/android/android/
+apps/android/www/
+apps/android/src/index.html.bak
